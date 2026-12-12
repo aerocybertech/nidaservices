@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { AppealCard } from "@/components/appeal-card";
+import { PageHeader } from "@/components/page-header";
+import { appeals } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Appeals",
+  description:
+    "Ramadan, self-employment, homes, renovation, medical support, and loan settlement aid.",
+};
+
+export default function AppealsPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="Our appeals"
+        title="Six ways to direct a gift."
+        lede="Every appeal on this page is published by NIDA CS UK. Choose one, then use its name as the reference on your bank transfer."
+        image="/media/appeal-home.png"
+      />
+      <section className="section">
+        <div className="wrap appeal-grid">
+          {appeals.map((appeal) => (
+            <AppealCard key={appeal.slug} appeal={appeal} />
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

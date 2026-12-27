@@ -3,12 +3,20 @@ import { PageHeader } from "@/components/page-header";
 import { ZakatCalculator } from "@/components/zakat-calculator";
 import { charity } from "@/lib/content";
 import { formatGbp } from "@/lib/format";
+import { socialMetadata } from "@/lib/seo";
+
+const description =
+  "Calculate zakat with the gold and silver nisab values published by NIDA CS UK.";
 
 export const metadata: Metadata = {
   title: "Zakat calculator",
   alternates: { canonical: "/zakat" },
-  description:
-    "Calculate zakat with the gold and silver nisab values published by NIDA CS UK.",
+  description,
+  ...socialMetadata({
+    title: "Zakat calculator – NIDA CS UK",
+    description,
+    path: "/zakat",
+  }),
 };
 
 export default function ZakatPage() {

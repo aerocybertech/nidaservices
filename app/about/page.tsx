@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import { BankDetails } from "@/components/bank-details";
 import { PageHeader } from "@/components/page-header";
 import { charity, places, principles } from "@/lib/content";
+import { socialMetadata } from "@/lib/seo";
+
+const description =
+  "NIDA Community Services UK, charity 1187310, was established in 2018. It is volunteer-run and works in Harrow and Sri Lanka.";
 
 export const metadata: Metadata = {
   title: "About Us",
   alternates: { canonical: "/about" },
-  description:
-    "NIDA Community Services UK, charity 1187310, was established in 2018. It is volunteer-run and works in Harrow and Sri Lanka.",
+  description,
+  ...socialMetadata({
+    title: "About Us – NIDA CS UK",
+    description,
+    path: "/about",
+  }),
 };
 
 export default function AboutPage() {

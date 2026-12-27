@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AppealCard } from "@/components/appeal-card";
 import { BankDetails } from "@/components/bank-details";
 import { appeals, getAppeal } from "@/lib/content";
+import { socialMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -21,6 +22,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: appeal.title,
     description: appeal.summary,
     alternates: { canonical: `/appeals/${appeal.slug}` },
+    ...socialMetadata({
+      title: `${appeal.title} – NIDA CS UK`,
+      description: appeal.summary,
+      path: `/appeals/${appeal.slug}`,
+      image: appeal.image,
+      imageAlt: appeal.title,
+    }),
   };
 }
 

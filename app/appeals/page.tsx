@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import { AppealCard } from "@/components/appeal-card";
 import { PageHeader } from "@/components/page-header";
 import { appeals } from "@/lib/content";
+import { socialMetadata } from "@/lib/seo";
+
+const description =
+  "Ramadan, self-employment, homes, renovation, medical support, and loan settlement aid.";
 
 export const metadata: Metadata = {
   title: "Appeals",
   alternates: { canonical: "/appeals" },
-  description:
-    "Ramadan, self-employment, homes, renovation, medical support, and loan settlement aid.",
+  description,
+  ...socialMetadata({
+    title: "Appeals – NIDA CS UK",
+    description,
+    path: "/appeals",
+  }),
 };
 
 export default function AppealsPage() {

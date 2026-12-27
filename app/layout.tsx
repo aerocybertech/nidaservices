@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Aboreto, Fraunces, Libre_Baskerville, Manrope, Montserrat, Outfit, Source_Sans_3 } from "next/font/google";
+import { Cinzel, Fraunces, Libre_Baskerville, Manrope, Outfit, Poppins, Source_Sans_3 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme";
 import { charity } from "@/lib/content";
+import { socialMetadata } from "@/lib/seo";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -37,16 +38,17 @@ const sourceSans = Source_Sans_3({
   display: "swap",
 });
 
-const aboreto = Aboreto({
+const cinzel = Cinzel({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-aboreto",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cinzel",
   display: "swap",
 });
 
-const montserrat = Montserrat({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -69,10 +71,12 @@ export const metadata: Metadata = {
     follow: true,
     "max-image-preview": "large",
   },
-  icons: {
-    icon: "/media/logo-source.png",
-    apple: "/media/logo-source.png",
-  },
+  ...socialMetadata({
+    title: "NIDA CS UK",
+    description:
+      "NIDA Community Services UK is a volunteer-run charity (1187310) working in Harrow and Sri Lanka, with a 100% donation policy.",
+    path: "/",
+  }),
 };
 
 const themeScript = `(function(){try{document.documentElement.setAttribute("data-theme","nida");var u=new URL(location.href);if(u.searchParams.has("theme")){u.searchParams.delete("theme");history.replaceState(history.state,"",u.pathname+u.search+u.hash);}}catch(e){}})();`;
@@ -98,7 +102,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-GB"
       data-theme="nida"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${outfit.variable} ${baskerville.variable} ${manrope.variable} ${sourceSans.variable} ${aboreto.variable} ${montserrat.variable}`}
+      className={`${fraunces.variable} ${outfit.variable} ${baskerville.variable} ${manrope.variable} ${sourceSans.variable} ${cinzel.variable} ${poppins.variable}`}
     >
       <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

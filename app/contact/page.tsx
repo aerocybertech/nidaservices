@@ -2,11 +2,19 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
 import { PageHeader } from "@/components/page-header";
 import { charity } from "@/lib/content";
+import { socialMetadata } from "@/lib/seo";
+
+const description = `Email ${charity.email}. NIDA Community Services UK, registered charity ${charity.number}.`;
 
 export const metadata: Metadata = {
   title: "Contact Us",
   alternates: { canonical: "/contact" },
-  description: `Email ${charity.email}. NIDA Community Services UK, registered charity ${charity.number}.`,
+  description,
+  ...socialMetadata({
+    title: "Contact Us – NIDA CS UK",
+    description,
+    path: "/contact",
+  }),
 };
 
 export default function ContactPage() {

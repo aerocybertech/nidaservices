@@ -3,12 +3,22 @@ import Link from "next/link";
 import { AppealCard } from "@/components/appeal-card";
 import { PageHeader } from "@/components/page-header";
 import { appeals, audiences, charity } from "@/lib/content";
+import { socialMetadata } from "@/lib/seo";
+
+const description =
+  "NIDA CS UK supports people facing homelessness in Harrow, communities in Sri Lanka, and orphans and vulnerable children.";
 
 export const metadata: Metadata = {
   title: "Our Work",
   alternates: { canonical: "/our-work" },
-  description:
-    "NIDA CS UK supports people facing homelessness in Harrow, communities in Sri Lanka, and orphans and vulnerable children.",
+  description,
+  ...socialMetadata({
+    title: "Our Work – NIDA CS UK",
+    description,
+    path: "/our-work",
+    image: "/og-our-work.jpg",
+    imageAlt: "Photograph from the NIDA CS UK Our Work page",
+  }),
 };
 
 export default function OurWorkPage() {
@@ -47,8 +57,10 @@ export default function OurWorkPage() {
           <div className="grid-3">
             {audiences.map((audience) => (
               <article className="place-card" key={audience.title}>
-                <h3>{audience.title}</h3>
-                <p>{audience.text}</p>
+                <div className="place-copy">
+                  <h3>{audience.title}</h3>
+                  <p>{audience.text}</p>
+                </div>
               </article>
             ))}
           </div>

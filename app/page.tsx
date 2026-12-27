@@ -3,10 +3,20 @@ import Link from "next/link";
 import { AppealCard } from "@/components/appeal-card";
 import { BankDetails } from "@/components/bank-details";
 import { appeals, charity, gallery, places, principles } from "@/lib/content";
+import { socialMetadata } from "@/lib/seo";
+
+const description =
+  "NIDA Community Services UK is a volunteer-run charity (1187310) working in Harrow and Sri Lanka, with a 100% donation policy.";
 
 export const metadata: Metadata = {
   title: { absolute: "NIDA CS UK" },
+  description,
   alternates: { canonical: "https://nidaservices.org.uk/" },
+  ...socialMetadata({
+    title: "NIDA CS UK",
+    description,
+    path: "/",
+  }),
 };
 
 const facts = [

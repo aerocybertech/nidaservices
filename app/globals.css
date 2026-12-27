@@ -15,8 +15,8 @@
   --radius-sm: 999px;
   --radius-control: 14px;
   --shadow: 0 22px 50px rgba(15, 26, 45, 0.12);
-  --display: var(--font-aboreto), Georgia, serif;
-  --body: var(--font-montserrat), "Segoe UI", sans-serif;
+  --display: var(--font-cinzel), Georgia, serif;
+  --body: var(--font-poppins), "Segoe UI", sans-serif;
   color-scheme: light;
 }
 
@@ -95,6 +95,7 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background: var(--bg);
+  overflow-x: clip;
 }
 main { flex: 1; }
 h1, h2, h3, legend {
@@ -467,6 +468,9 @@ img, svg { display: block; max-width: 100%; }
   box-shadow: var(--shadow);
 }
 .place-card { padding: 0; overflow: hidden; }
+.place-card:not(:has(.place-photo)):not(:has(.place-copy)) {
+  padding: 1.25rem 1.3rem 1.35rem;
+}
 .place-photo { display: block; width: 100%; height: 200px; object-fit: cover; }
 .place-copy { padding: 1.15rem 1.25rem 1.35rem; }
 .fact strong {
@@ -639,21 +643,26 @@ input, select, textarea {
   border-radius: var(--radius-control);
   background: white;
   color: var(--ink);
-  padding: 0.75rem 0.85rem;
-  min-height: 48px;
+  padding: 0.95rem 1.1rem;
+  min-height: 52px;
 }
-textarea { min-height: 150px; resize: vertical; }
+select { padding-right: 2.4rem; }
+textarea { min-height: 160px; padding: 1rem 1.1rem; resize: vertical; }
 .money-input {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.45rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
   background: white;
-  padding: 0 0.8rem;
+  padding: 0 1.1rem;
 }
 .money-input span { color: var(--ink-soft); }
-.money-input input { border: 0; min-height: 46px; padding-left: 0; }
+.money-input input {
+  border: 0;
+  min-height: 52px;
+  padding: 0.95rem 0 0.95rem 0.15rem;
+}
 .amounts { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .amounts button {
   min-height: 42px;
@@ -740,26 +749,49 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     left: 0;
     right: 0;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.15rem;
+    align-items: stretch;
+    gap: 0.25rem;
     background: white;
     color: var(--ink);
-    padding: 0.4rem 1.25rem 1rem;
+    padding: 0.75rem 1rem 1.15rem;
     border-bottom: 1px solid var(--line);
     box-shadow: 0 18px 30px rgba(0, 0, 0, 0.08);
   }
   .nav.open { display: flex; }
-  .nav a { width: 100%; padding: 0.55rem 0; }
+  .nav a { width: 100%; padding: 0.8rem 0.95rem; border-radius: 14px; }
+  .nav a.btn { margin-top: 0.35rem; }
   .utility-inner { flex-direction: column; }
   .theme-switch { justify-content: flex-start; }
+  .header-row { min-height: 68px; }
+  .brand-mark, .brand-logo { width: 48px; height: 48px; }
+  .page-header .wrap { grid-template-columns: 1fr; }
+  .page-header h1,
+  [data-theme="nida"] .page-header h1 { max-width: none; }
 }
 @media (max-width: 640px) {
-  .wrap { width: min(1120px, calc(100% - 1.5rem)); }
+  .wrap { width: min(1120px, calc(100% - 1.75rem)); }
   .appeal-grid, .grid-3, .facts-grid, .form-row, .page-header .wrap, .gallery { grid-template-columns: 1fr; }
   .gallery img:first-child { grid-column: auto; min-height: 0; }
+  .page-header { padding: 2rem 0 1.4rem; }
   .page-header-photo, .gallery img { height: 220px; }
-  .section { padding: 3rem 0; }
-  .card-actions { align-items: flex-start; flex-direction: column; }
+  .section { padding: 2.6rem 0; }
+  .section-head { margin-bottom: 1.35rem; }
+  .card-actions { align-items: stretch; flex-direction: column; }
+  .card-actions .btn { width: 100%; }
+  .hero-actions { align-items: stretch; }
+  .hero-actions .btn { width: 100%; }
+  .fact, .principle-grid article, .panel, .bank-card, .side-facts {
+    padding: 1.15rem 1.1rem 1.25rem;
+  }
+  .place-copy { padding: 1.1rem 1.1rem 1.25rem; }
+  .card-body { padding: 1.05rem 1.1rem 1.2rem; }
+  .closing { padding: 3.2rem 0; }
+  .site-footer { padding-top: 2.4rem; }
+  .footer-grid { gap: 1.35rem; }
+  h1, .hero h1, .page-header h1, .closing h2 {
+    font-size: clamp(2.05rem, 9.4vw, 2.85rem);
+  }
+  .place-card h3, .principle-grid h3, .card-body h3 { font-size: 1.28rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -769,7 +801,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-photo { display: none; }
 .dot[data-dot="nida"] { background: #0f1a2d; }
 [data-theme="nida"] .hero-panel-photo { display: none; }
-[data-theme="nida"] .hero-panel { padding: 1.5rem; }
+[data-theme="nida"] .hero-panel {
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 1.6rem 1.5rem 1.7rem;
+}
 [data-theme="nida"] .hero-panel-copy { background: none; padding: 0; }
 
 [data-theme="nida"] {
@@ -789,8 +825,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   --radius-sm: 999px;
   --radius-control: 14px;
   --shadow: 0 22px 50px rgba(15, 26, 45, 0.12);
-  --display: var(--font-aboreto), Georgia, serif;
-  --body: var(--font-montserrat), "Segoe UI", sans-serif;
+  --display: var(--font-cinzel), Georgia, serif;
+  --body: var(--font-poppins), "Segoe UI", sans-serif;
 }
 
 [data-theme="nida"] body { background: #f8f7ff; }
@@ -798,8 +834,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 [data-theme="nida"] h2,
 [data-theme="nida"] h3,
 [data-theme="nida"] legend {
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 [data-theme="nida"] .eyebrow {
   color: #001746;
@@ -826,7 +862,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 [data-theme="nida"] .brand-mark svg { display: none; }
 [data-theme="nida"] .brand-logo { display: block; }
 [data-theme="nida"] .brand-text strong {
-  font-family: var(--font-montserrat), sans-serif;
+  font-family: var(--body);
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -884,13 +920,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 [data-theme="nida"] .hero .btn-primary:hover,
 [data-theme="nida"] .closing .btn-primary:hover { background: #bdc5d4; color: #001746; }
 [data-theme="nida"] .hero-panel {
-  background: rgba(248, 247, 255, 0.1);
+  background: rgba(15, 26, 45, 0.72);
   border: 1px solid rgba(189, 197, 212, 0.45);
   backdrop-filter: blur(18px);
   box-shadow: none;
   color: #f8f7ff;
   border-radius: 28px;
 }
+[data-theme="nida"] .hero-panel-kicker { color: #bdc5d4; }
+[data-theme="nida"] .hero-panel-title { color: #ffffff; }
 
 [data-theme="nida"] .facts-section { margin-top: -3.4rem; position: relative; z-index: 2; padding-bottom: 1rem; }
 [data-theme="nida"] .fact {
@@ -909,6 +947,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   box-shadow: 0 18px 44px rgba(15, 26, 45, 0.1);
 }
 [data-theme="nida"] .place-card { padding: 0; overflow: hidden; }
+[data-theme="nida"] .place-card:not(:has(.place-photo)):not(:has(.place-copy)) {
+  padding: 1.2rem 1.3rem 1.45rem;
+}
 [data-theme="nida"] .place-photo { display: block; width: 100%; height: 220px; object-fit: cover; }
 [data-theme="nida"] .place-copy { padding: 1.2rem 1.3rem 1.45rem; }
 
@@ -983,12 +1024,28 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   [data-theme="nida"] .hero-wrap { min-height: 0; }
   [data-theme="nida"] .hero { padding: 4.5rem 0 3.5rem; }
 }
+@media (max-width: 860px) {
+  [data-theme="nida"] .page-header .wrap { grid-template-columns: 1fr; }
+  [data-theme="nida"] .nav a[aria-current="page"] {
+    padding: 0.8rem 0.95rem;
+    border-radius: 14px;
+  }
+  [data-theme="nida"] .hero h1 { max-width: none; }
+}
 @media (max-width: 640px) {
+  [data-theme="nida"] .wrap { width: min(1180px, calc(100% - 1.75rem)); }
   [data-theme="nida"] .gallery,
   [data-theme="nida"] .page-header .wrap { grid-template-columns: 1fr; }
   [data-theme="nida"] .gallery img:first-child { grid-column: auto; min-height: 0; }
+  [data-theme="nida"] .page-header { padding: 1.8rem 0 1.2rem; }
   [data-theme="nida"] .page-header-photo,
   [data-theme="nida"] .gallery img { height: 220px; }
   [data-theme="nida"] .facts-section { margin-top: 0; }
+  [data-theme="nida"] .hero { padding: 3rem 0 2.5rem; }
+  [data-theme="nida"] .hero h1 { font-size: clamp(2.15rem, 10vw, 2.9rem); }
+  [data-theme="nida"] .place-copy { padding: 1.1rem 1.1rem 1.25rem; }
+  [data-theme="nida"] .brand-mark,
+  [data-theme="nida"] .brand-logo { width: 48px; height: 48px; }
+  [data-theme="nida"] .header-row { min-height: 68px; }
 }
 

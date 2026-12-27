@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AppealCard } from "@/components/appeal-card";
 import { BankDetails } from "@/components/bank-details";
 import { appeals, charity, gallery, places, principles } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: { absolute: "NIDA CS UK" },
+  alternates: { canonical: "https://nidaservices.org.uk/" },
+};
 
 const facts = [
   { value: "100%", label: "Donation policy" },

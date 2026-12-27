@@ -6,6 +6,7 @@ import { formatGbp } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Zakat calculator",
+  alternates: { canonical: "/zakat" },
   description:
     "Calculate zakat with the gold and silver nisab values published by NIDA CS UK.",
 };

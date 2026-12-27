@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: appeal.title,
     description: appeal.summary,
+    alternates: { canonical: `/appeals/${appeal.slug}` },
   };
 }
 

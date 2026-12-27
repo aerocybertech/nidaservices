@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { charity } from "@/lib/content";
-import { ThemeSwitcher } from "./theme";
 
 const links = [
   { href: "/", label: "Home" },
@@ -34,7 +33,6 @@ export function SiteHeader() {
             <span aria-hidden="true">·</span>
             <span>Registered charity {charity.number}</span>
           </p>
-          <ThemeSwitcher />
         </div>
       </div>
       <div className="header-bar">

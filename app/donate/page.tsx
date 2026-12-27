@@ -6,6 +6,7 @@ import { charity } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Donate",
+  alternates: { canonical: "/donate" },
   description:
     "Give to NIDA CS UK by bank transfer. Account name NIDA Community Services UK, HSBC, sort code 40-19-17.",
 };

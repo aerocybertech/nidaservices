@@ -5,6 +5,7 @@ import { appeals } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Appeals",
+  alternates: { canonical: "/appeals" },
   description:
     "Ramadan, self-employment, homes, renovation, medical support, and loan settlement aid.",
 };

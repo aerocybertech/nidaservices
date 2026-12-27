@@ -4,7 +4,8 @@ import { PageHeader } from "@/components/page-header";
 import { charity } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Contact us",
+  title: "Contact Us",
+  alternates: { canonical: "/contact" },
   description: `Email ${charity.email}. NIDA Community Services UK, registered charity ${charity.number}.`,
 };
 

@@ -5,7 +5,8 @@ import { PageHeader } from "@/components/page-header";
 import { appeals, audiences, charity } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Our work",
+  title: "Our Work",
+  alternates: { canonical: "/our-work" },
   description:
     "NIDA CS UK supports people facing homelessness in Harrow, communities in Sri Lanka, and orphans and vulnerable children.",
 };

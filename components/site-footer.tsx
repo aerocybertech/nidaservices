@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookiePreferencesButton } from "@/components/privacy-consent";
 import { charity } from "@/lib/content";
 
 const visit = [
@@ -62,6 +63,7 @@ export function SiteFooter() {
       </div>
       <div className="wrap footer-base">
         <p>© 2026 {charity.shortName}. Registered charity {charity.number}.</p>
+        <CookiePreferencesButton />
       </div>
     </footer>
   );

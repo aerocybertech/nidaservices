@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Cinzel, Fraunces, Libre_Baskerville, Manrope, Outfit, Poppins, Source_Sans_3 } from "next/font/google";
+import { FloatingCalculator } from "@/components/floating-calculator";
+import { PrivacyConsent } from "@/components/privacy-consent";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme";
@@ -115,8 +117,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <ThemeProvider>
           <SiteHeader />
+          <FloatingCalculator />
           <main id="main">{children}</main>
           <SiteFooter />
+          <PrivacyConsent />
         </ThemeProvider>
       </body>
     </html>
